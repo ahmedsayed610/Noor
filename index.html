@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#092d26"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="application-name" content="NOOR | نور"><meta name="description" content="NOOR Ultimate - منصة إسلامية للقرآن الكريم والأذكار والصلاة والختمة والتعلم">
+  <title>NOOR Ultimate | نور</title>
+  <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://api.alquran.cloud"><link rel="preconnect" href="https://cdn.islamic.network">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="noor-splash" id="noorSplash" role="dialog" aria-modal="true" aria-label="مرحبًا بك في نور">
+  <div class="splash-pattern" aria-hidden="true">۞</div>
+  <div class="splash-content">
+    <div class="splash-mark">ن</div>
+    <span class="splash-overline">A MOMENT OF PEACE</span>
+    <h1>نُــــور</h1>
+    <p class="splash-baseline">رفيق يومك إلى الطمأنينة</p>
+    <div class="splash-rule"><i></i><span>✦</span><i></i></div>
+    <p class="splash-verse">﴿ أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ ﴾</p>
+    <span class="splash-reference">سورة الرعد · ٢٨</span>
+    <button class="splash-enter" id="splashEnter" type="button">ادخل إلى نور <span>←</span></button>
+    <button class="splash-skip" id="splashSkip" type="button">تخطي المقدمة</button>
+  </div>
+  <span class="splash-footnote">صُمّم ليكون الخير أقرب</span>
+</div>
+<header class="topbar">
+  <a class="brand" href="#" aria-label="نور الصفحة الرئيسية"><span class="brand-mark">ن</span><span><b>نُور</b><small>رفيق يومك إلى الطمأنينة</small></span></a>
+  <nav class="desktop-nav" aria-label="التنقل الرئيسي">
+    <a class="active" href="#home" data-view-link="home"><span class="nav-glyph">⌂</span>الرئيسية</a>
+    <a href="#quran" data-view-link="quran"><span class="nav-glyph">۞</span>القرآن</a>
+    <a href="#azkar" data-view-link="azkar"><span class="nav-glyph">✧</span>الأذكار</a>
+    <a href="#prayer" data-view-link="prayer"><span class="nav-glyph">◷</span>الصلاة</a>
+    <a href="#tasbeeh" data-view-link="tasbeeh"><span class="nav-glyph">☼</span>التسبيح</a>
+    <a href="#khatma" data-view-link="khatma"><span class="nav-glyph">▤</span>الختمة</a>
+    <a href="#hadith" data-view-link="hadith"><span class="nav-glyph">❞</span>الأحاديث</a>
+    <a href="#reminders" data-view-link="reminders"><span class="nav-glyph">♧</span>التذكير</a>
+    <a href="#journey" data-view-link="journey"><span class="nav-glyph">✦</span>رحلتي</a>
+    <a href="#academy" data-view-link="academy"><span class="nav-glyph">⌘</span>الأكاديمية</a>
+  </nav>
+  <div class="top-actions"><button id="themeBtn" class="icon-btn" title="تغيير المظهر" aria-label="تغيير المظهر">☼</button><button id="menuBtn" class="icon-btn mobile-only" aria-label="القائمة">☰</button></div>
+</header>
+<main>
+  <section id="home" class="hero section-wrap view-section view-active">
+    <div class="hero-copy">
+      <span class="eyebrow">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</span>
+      <h1>اجعل لقلبك<br><em>نصيبًا من النور</em></h1>
+      <p>مساحتك اليومية للقرآن والذكر والسكينة. اقرأ، استمع، وتدبّر في تجربة هادئة صُممت لترافقك أينما كنت.</p>
+      <div class="hero-buttons"><a class="btn btn-gold" href="#quran">ابدأ القراءة <span>←</span></a><a class="btn btn-outline" href="#azkar">أذكار اليوم</a></div>
+      <div class="hero-note"><span class="pulse"></span> القرآن الكريم بين يديك في كل وقت</div>
+    </div>
+    <div class="hero-art" aria-label="زخرفة إسلامية"><div class="arch"><div class="arch-inner"><div class="moon">☾</div><div class="art-calligraphy">وَنُنَزِّلُ مِنَ الْقُرْآنِ<br>مَا هُوَ شِفَاءٌ وَرَحْمَةٌ</div><div class="art-caption">سورة الإسراء · ٨٢</div></div></div><div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div></div>
+  </section>
+  <section class="section-wrap daily-verse view-section" data-view="home">
+    <div class="section-kicker">آية اليوم</div><div class="verse-mark">۞</div>
+    <blockquote id="dailyVerse">﴿ أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ ﴾</blockquote>
+    <div id="dailyVerseRef" class="muted">سورة الرعد · ٢٨</div>
+  </section>
+  <section id="quran" class="section-wrap content-section view-section">
+<div class="quran-audio-dock" role="region" aria-label="مشغل القرآن الكريم">
+  <div class="section-wrap">
+<div class="audio-player panel">
+          <div class="player-title"><div class="sound-icon">♫</div><div><b id="playerSurah">سورة الفاتحة</b><small id="playerStatus">اختر القارئ ثم اضغط تشغيل</small></div></div>
+          <div class="player-controls"><button id="playBtn" class="play-btn" aria-label="تشغيل">▶</button><div class="track-area"><div class="track-meta"><span id="elapsed">٠:٠٠</span><span id="duration">٠:٠٠</span></div><input id="seekBar" type="range" min="0" max="100" value="0" aria-label="موضع التشغيل"></div><button id="volumeBtn" class="icon-btn" title="كتم الصوت">◖))</button></div>
+          <div class="player-options"><label>القارئ<select id="reciterSelect"><option value="ar.alafasy">مشاري العفاسي</option></select></label><label>سرعة التشغيل<select id="speedSelect"><option value="1">عادية</option><option value="0.8">أبطأ</option><option value="1.2">أسرع</option></select></label><label class="repeat-option"><input id="repeatCheck" type="checkbox"> تكرار السورة</label><button id="favoriteReciter" class="text-btn" type="button">☆ حفظ القارئ</button><button id="audioFavorites" class="text-btn" type="button">قائمة القراء المحفوظين</button></div><div id="audioFavoriteList" class="audio-favorite-list" hidden></div>
+          <div class="download-row"><button id="downloadSurah" class="text-btn">⬇ تحميل السورة للاستماع دون إنترنت</button><span id="downloadStatus" class="muted">يتم حفظ السورة على هذا الجهاز</span></div><audio id="audio" preload="metadata"></audio>
+        </div>
+  </div>
+</div>
+    <div class="section-heading"><div><span class="section-kicker">كلام الله</span><h2>القرآن الكريم</h2><p>اختر سورة، واستمتع بتلاوة متصلة بصوت القارئ الذي تحبه.</p></div><div class="last-read" id="lastRead">آخر قراءة: لم تبدأ بعد</div></div>
+    <div class="quran-layout">
+      <aside class="surah-panel panel">
+        <div class="panel-title"><h3>فهرس السور</h3><span id="surahCount">١١٤ سورة</span></div>
+        <label class="search-box"><span>⌕</span><input id="surahSearch" type="search" placeholder="ابحث عن سورة..."></label>
+        <div class="surah-filters"><button class="filter active" data-kind="all">الكل</button><button class="filter" data-kind="meccan">مكية</button><button class="filter" data-kind="medinan">مدنية</button></div>
+        <div id="surahList" class="surah-list"><div class="loading">جارٍ تحميل فهرس السور...</div></div>
+      </aside>
+      <div class="reading-column">
+        <div class="reader panel">
+          <div class="reader-top"><div><span class="section-kicker">تلاوة وقراءة</span><h3 id="currentSurah">سورة الفاتحة</h3><p id="surahMeta">٧ آيات · مكية</p></div><button id="bookmarkBtn" class="icon-btn" title="إضافة للمفضلة">♡</button></div>
+          <div class="bismillah" id="bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+          <div id="ayahContainer" class="ayah-container"><div class="loading">جارٍ تحميل الآيات...</div></div>
+          <div class="reader-footer"><button id="prevSurah" class="text-btn">→ السورة السابقة</button><button id="nextSurah" class="text-btn">السورة التالية ←</button></div>
+        </div>
+        
+      </div>
+    </div>
+  </section>
+  <section id="azkar" class="section-wrap content-section view-section">
+    <div class="section-heading"><div><span class="section-kicker">أنِر يومك بذكر الله</span><h2>الأذكار والأدعية</h2><p>أذكار مختارة لتكون قريبة منك طوال اليوم.</p></div></div>
+    <div class="tabs" id="azkarTabs"><button class="tab active" data-tab="morning">أذكار الصباح</button><button class="tab" data-tab="evening">أذكار المساء</button><button class="tab" data-tab="sleep">أذكار النوم</button><button class="tab" data-tab="duaa">أدعية</button></div>
+    <div id="azkarList" class="azkar-grid"></div>
+  </section>
+  <section id="prayer" class="section-wrap content-section view-section prayer-section">
+    <div class="section-heading"><div><span class="section-kicker">على موعد مع السكينة</span><h2>مواقيت الصلاة</h2><p id="locationText">حدد موقعك لعرض المواقيت بدقة.</p></div><button id="locateBtn" class="btn btn-outline">تحديد موقعي</button></div>
+    <div id="prayerTimes" class="prayer-grid"><div class="prayer-card"><span>الفجر</span><b>—:—</b></div><div class="prayer-card"><span>الشروق</span><b>—:—</b></div><div class="prayer-card"><span>الظهر</span><b>—:—</b></div><div class="prayer-card"><span>العصر</span><b>—:—</b></div><div class="prayer-card"><span>المغرب</span><b>—:—</b></div><div class="prayer-card"><span>العشاء</span><b>—:—</b></div></div>
+    <div class="next-prayer panel"><span class="section-kicker">الصلاة القادمة</span><strong id="nextPrayerName">—</strong><b id="nextPrayerCountdown">حدد موقعك لعرض العد التنازلي</b></div>
+    <div class="qibla-card panel"><div><span class="section-kicker">اتجاه القبلة</span><h3>استقبل قبلتك أينما كنت</h3><p class="muted">اسمح بالوصول إلى موقعك لحساب اتجاه القبلة.</p><button id="qiblaBtn" class="text-btn">احسب اتجاه القبلة ←</button></div><div class="compass"><div class="compass-ring"><span>N</span><div id="qiblaNeedle" class="needle">▲</div><div class="compass-center">✦</div></div><b id="qiblaDegree">—°</b></div></div>
+  </section>
+  <section id="tasbeeh" class="section-wrap content-section view-section">
+    <div class="section-heading"><div><span class="section-kicker">وَاذْكُرُوا اللَّهَ كَثِيرًا</span><h2>المسبحة الإلكترونية</h2><p>اجعل لسانك رطبًا بذكر الله.</p></div></div>
+    <div class="tasbeeh-card panel"><div class="tasbeeh-label">الذكر الحالي</div><div class="tasbeeh-phrase" id="tasbeehPhrase">سُبْحَانَ اللَّهِ</div><div class="counter" id="counter">٠٠٠</div><button id="countBtn" class="count-btn">تسبيحة جديدة <span>+</span></button><div class="counter-actions"><button id="resetCount" class="text-btn">إعادة التصفير</button><select id="tasbeehSelect"><option>سُبْحَانَ اللَّهِ</option><option>الْحَمْدُ لِلَّهِ</option><option>اللَّهُ أَكْبَرُ</option><option>لَا إِلَهَ إِلَّا اللَّهُ</option><option>أَسْتَغْفِرُ اللَّهَ</option></select></div><div class="tasbeeh-extra"><label>هدف الجلسة <select id="tasbeehGoal"><option value="33">٣٣</option><option value="100">١٠٠</option><option value="300">٣٠٠</option><option value="1000">١٠٠٠</option></select></label><span id="tasbeehGoalStatus" class="muted">٠ / ٣٣</span><label class="vibrate-option"><input id="tasbeehVibrate" type="checkbox" checked> اهتزاز عند التسبيح (إن كان مدعومًا)</label></div><div class="tasbeeh-history" id="tasbeehHistory"></div></div>
+  </section>
+
+  <section id="khatma" class="section-wrap content-section view-section">
+    <div class="section-heading"><div><span class="section-kicker">خطوة كل يوم</span><h2>خطة ختم القرآن</h2><p>اختر مدة الختمة وتابع إنجاز وردك اليومي.</p></div></div>
+    <div class="feature-panel panel khatma-panel">
+      <div class="khatma-controls"><label>مدة الختمة<select id="khatmaDays"><option value="30">٣٠ يومًا</option><option value="60">٦٠ يومًا</option><option value="90">٩٠ يومًا</option></select></label><div class="khatma-stat"><b id="khatmaPageGoal">٢٠</b><span>صفحة يوميًا تقريبًا</span></div></div>
+      <div class="progress-track"><span id="khatmaProgress"></span></div>
+      <div class="khatma-meta"><span id="khatmaDone">٠ من ٦٠٤ صفحة</span><span id="khatmaPercent">٠٪</span></div>
+      <div class="khatma-actions"><button id="khatmaDoneBtn" class="btn btn-gold">أنجزت ورد اليوم ✓</button><button id="khatmaReset" class="text-btn">إعادة بدء الختمة</button></div>
+      <p class="muted small-note">التقدم محفوظ على جهازك. عدد الصفحات تقديري وفق مصحف من ٦٠٤ صفحات.</p>
+    </div>
+  </section>
+  <section id="hadith" class="section-wrap content-section view-section">
+    <div class="section-heading"><div><span class="section-kicker">من هدي النبي ﷺ</span><h2>الحديث النبوي</h2><p>أحاديث مختارة مع ذكر مصدرها ودرجتها.</p></div></div>
+    <div id="hadithList" class="hadith-grid"></div>
+  </section>
+  <section id="journey" class="section-wrap content-section view-section">
+    <div class="section-heading"><div><span class="section-kicker">خطوات صغيرة وأثر كبير</span><h2>رحلتي مع القرآن والإيمان</h2><p>مساحة شخصية لمتابعة وردك وحفظك وأهدافك اليومية — بياناتك محفوظة على هذا الجهاز.</p></div></div>
+    <div class="journey-grid">
+      <article class="panel journey-card"><span class="section-kicker">رفيق المسلم اليومي</span><h3>إنجازات اليوم</h3><p class="muted">علّم ما أنجزته اليوم، وسيُحفظ تقدمك تلقائيًا.</p><div id="dailyTasks" class="daily-tasks"></div><div class="journey-progress"><span id="dailyProgress"></span></div><small id="dailyProgressText" class="muted">٠ من ٤ مهام</small></article>
+      <article class="panel journey-card"><span class="section-kicker">الحفظ والمراجعة</span><h3>خطة حفظ القرآن</h3><p class="muted">سجّل السورة التي تحفظها والآية التي وصلت إليها.</p><label>السورة<input id="hifzSurah" type="text" placeholder="مثال: سورة الملك" maxlength="60"></label><label>آخر آية وصلت إليها<input id="hifzAyah" type="number" min="1" max="286" placeholder="رقم الآية"></label><button id="saveHifz" class="btn btn-gold">حفظ تقدمي</button><p id="hifzStatus" class="muted" role="status">لم تسجل تقدمًا بعد.</p></article>
+      <article class="panel journey-card"><span class="section-kicker">آية ومشاركة</span><h3>صمّم آية للمشاركة</h3><p class="muted">اكتب الآية ومرجعها لتجهيز بطاقة نصية قابلة للنسخ والمشاركة.</p><textarea id="shareAyahText" rows="3" placeholder="اكتب الآية هنا..."></textarea><input id="shareAyahRef" type="text" placeholder="السورة ورقم الآية (اختياري)"><div class="inline-actions"><button id="copyAyahCard" class="btn btn-gold">نسخ البطاقة</button><button id="shareAyahCard" class="btn btn-outline">مشاركة</button></div></article>
+      <article class="panel journey-card"><span class="section-kicker">التقويم الهجري</span><h3 id="hijriDate">التاريخ الهجري</h3><p id="gregorianDate" class="muted"></p><p class="small-note muted">قد يختلف التاريخ الهجري يومًا حسب الرؤية المحلية والتقويم المعتمد.</p></article>
+      <article class="panel journey-card journey-search"><span class="section-kicker">ابحث وتدبّر</span><h3>بحث في القرآن الكريم</h3><div class="search-box"><span>⌕</span><input id="quranGlobalSearch" type="search" placeholder="ابحث في القرآن والأذكار والأحاديث..."></div><div class="search-scope"><label><input type="checkbox" id="searchQuran" checked> القرآن</label><label><input type="checkbox" id="searchAzkar" checked> الأذكار والأدعية</label><label><input type="checkbox" id="searchHadith" checked> الأحاديث</label></div><button id="runQuranSearch" class="btn btn-gold">بحث شامل</button><div id="quranSearchResults" class="journey-results" aria-live="polite"></div></article>
+      <article class="panel journey-card"><span class="section-kicker">إعدادات القراءة</span><h3>راحة عينيك</h3><label>حجم خط الآيات <output id="fontSizeValue">٢٤</output> px<input id="ayahFontSize" type="range" min="18" max="38" value="24"></label><button id="resetFontSize" class="text-btn">استعادة الحجم الافتراضي</button><h3 class="journey-subtitle">آياتي المحفوظة</h3><div id="savedAyahs" class="saved-ayahs"><p class="muted">لم تحفظ آيات بعد. اضغط على أي آية في المصحف لحفظها.</p></div><h3 class="journey-subtitle">ملاحظاتي الشخصية</h3><p class="muted">اكتب تدبرًا أو ملاحظة تحفظها على هذا الجهاز.</p><textarea id="personalNotes" rows="4" placeholder="اكتب ملاحظتك هنا..."></textarea><button id="savePersonalNotes" class="btn btn-gold">حفظ الملاحظات</button><span id="notesStatus" class="muted" role="status"></span></article>
+    </div>
+  </section>
+  <section id="academy" class="section-wrap content-section view-section">
+    <div class="section-heading"><div><span class="section-kicker">تعلّم وتدبّر</span><h2>أكاديمية نور</h2><p>مساحة تعليمية مبسطة للتعلّم والمراجعة والعمل الصالح.</p></div></div>
+    <div class="academy-grid">
+      <article class="panel academy-card"><span class="section-kicker">مبادئ التجويد</span><h3>تعلّم أحكام التلاوة</h3><p class="muted">مقدمة مبسطة في بعض أحكام التجويد، مع أمثلة إرشادية. التطبيق العملي يكون على يد معلّم متقن.</p>
+        <details open><summary>أحكام النون الساكنة والتنوين</summary><ul><li><b>الإظهار:</b> عند حروف (ء، هـ، ع، ح، غ، خ).</li><li><b>الإدغام:</b> عند حروف (ي، ر، م، ل، و، ن)، وله تفصيل بغنة وبغير غنة.</li><li><b>الإقلاب:</b> عند حرف الباء، وتقلب النون الساكنة أو التنوين ميمًا مخفاة مع الغنة.</li><li><b>الإخفاء:</b> عند الحروف الخمسة عشر الباقية.</li></ul></details>
+        <details><summary>المد الطبيعي</summary><p>يمد بمقدار حركتين، وحروفه الألف الساكنة المفتوح ما قبلها، والواو الساكنة المضموم ما قبلها، والياء الساكنة المكسور ما قبلها.</p></details>
+        <p class="small-note muted">هذه خلاصة تعليمية أولية وليست بديلًا عن التلقي والمشافهة.</p>
+      </article>
+      <article class="panel academy-card"><span class="section-kicker">اختبر معلوماتك</span><h3>مسابقة نور الإسلامية</h3><div class="quiz-toolbar"><label>المستوى <select id="quizLevel"><option value="all">كل المستويات</option><option value="easy">مبتدئ</option><option value="medium">متوسط</option><option value="hard">متقدم</option></select></label><b id="quizStats">النقاط: ٠ · الإجابات الصحيحة: ٠</b></div><p id="quizQuestion" class="quiz-question">اضغط ابدأ لعرض سؤال عشوائي.</p><div id="quizOptions" class="quiz-options"></div><div class="inline-actions"><button id="quizStart" class="btn btn-gold">ابدأ الاختبار</button><span id="quizFeedback" class="muted" role="status"></span></div><small id="quizSource" class="muted"></small><p class="small-note muted">الأسئلة للمراجعة العامة، وتظهر مراجع الإجابات بعد الاختيار.</p></article>
+      <article class="panel academy-card"><span class="section-kicker">أعمال الخير</span><h3>سجل أعمالك الطيبة</h3><p class="muted">سجّل أعمالًا نافعة قمت بها اليوم، دون ترتيب أو مقارنة مع الآخرين.</p><div id="goodDeeds" class="deeds-list"></div><div class="deeds-summary"><b id="deedsCount">٠</b><span>أعمال مسجلة اليوم</span></div><button id="resetDeeds" class="text-btn">إعادة تعيين سجل اليوم</button></article>
+      <article class="panel academy-card"><span class="section-kicker">نور اليوم</span><h3>تذكير يومي</h3><blockquote class="academy-quote">﴿ فَاذْكُرُونِي أَذْكُرْكُمْ وَاشْكُرُوا لِي وَلَا تَكْفُرُونِ ﴾</blockquote><p class="muted">سورة البقرة، الآية ١٥٢</p><button id="copyDailyVerse" class="btn btn-outline">نسخ الآية ومرجعها</button></article>
+    </div>
+  </section>
+  <section id="reminders" class="section-wrap content-section view-section reminders-section">
+    <div class="section-heading"><div><span class="section-kicker">لا تنسَ نصيبك من الذكر</span><h2>التذكير اليومي</h2><p>فعّل إشعارات المتصفح وحدد وقتًا يناسبك.</p></div></div>
+    <div class="feature-panel panel reminder-panel"><div><b>تذكير بورد القرآن والذكر</b><p class="muted">يعمل التذكير أثناء فتح الموقع أو عند تشغيله. الإشعارات المجدولة أثناء إغلاق الموقع تحتاج خدمة إشعارات خلفية.</p></div><label>وقت التذكير<input type="time" id="reminderTime" value="08:00"></label><button id="enableNotifications" class="btn btn-gold">تفعيل التذكير</button><span id="notificationStatus" class="muted" role="status">لم يتم تفعيل التذكير</span></div>
+  </section>
+</main>
+<nav class="mobile-nav" aria-label="التنقل السريع">
+  <a class="active" href="#home" data-view-link="home"><span>⌂</span><small>الرئيسية</small></a>
+  <a href="#quran" data-view-link="quran"><span>۞</span><small>القرآن</small></a>
+  <a href="#azkar" data-view-link="azkar"><span>✧</span><small>الأذكار</small></a>
+  <a href="#prayer" data-view-link="prayer"><span>◷</span><small>الصلاة</small></a>
+  <button type="button" id="mobileMoreBtn" aria-expanded="false" aria-controls="mobileMorePanel"><span>•••</span><small>المزيد</small></button>
+</nav>
+<div class="mobile-more-backdrop" id="mobileMoreBackdrop"></div>
+<div class="mobile-more-panel" id="mobileMorePanel" aria-label="باقي الأقسام">
+  <div class="more-panel-head"><div><b>استكشف نور</b><small>كل أدواتك الإيمانية في مكان واحد</small></div><button type="button" id="mobileMoreClose" aria-label="إغلاق القائمة">×</button></div>
+  <a href="#tasbeeh" data-view-link="tasbeeh"><span>☼</span><span><b>المسبحة الإلكترونية</b><small>سبّح وتابع عدد الأذكار</small></span><i>←</i></a>
+  <a href="#khatma" data-view-link="khatma"><span>▤</span><span><b>خطة ختم القرآن</b><small>نظّم وردك اليومي</small></span><i>←</i></a>
+  <a href="#hadith" data-view-link="hadith"><span>❞</span><span><b>الأحاديث النبوية</b><small>من هدي النبي ﷺ</small></span><i>←</i></a>
+  <a href="#reminders" data-view-link="reminders"><span>♧</span><span><b>التذكير اليومي</b><small>لا تنسَ وردك اليومي</small></span><i>←</i></a>
+  <a href="#journey" data-view-link="journey"><span>✦</span><span><b>رحلتي مع نور</b><small>إنجازاتي والحفظ والبحث</small></span><i>←</i></a>
+  <a href="#academy" data-view-link="academy"><span>⌘</span><span><b>أكاديمية نور</b><small>التجويد والاختبارات وأعمال الخير</small></span><i>←</i></a>
+  <a href="#about" data-view-link="about"><span>✧</span><span><b>عن نور</b><small>رؤية المشروع وحكايته</small></span><i>←</i></a>
+</div>
+<section id="about" class="section-wrap content-section view-section about-section">
+  <div class="about-hero panel">
+    <span class="section-kicker">BEHIND NOOR · حكاية نور</span>
+    <div class="about-emblem">ن</div>
+    <h2>فكرة بدأت بالشغف… لتترك أثرًا طيبًا</h2>
+    <p>لم يكن NOOR مجرد مشروع تقني؛ بل مساحة تجمع القرآن والذكر والتعلّم في تجربة هادئة وسهلة الوصول. صُمّم ليكون رفيقًا يوميًا، وكل تطوير فيه يبدأ من سؤال بسيط: كيف نجعل الخير أقرب؟</p>
+    <div class="about-values"><div><b>01</b><span>قربٌ من القرآن</span></div><div><b>02</b><span>ذكرٌ وعملٌ يومي</span></div><div><b>03</b><span>تعلّمٌ مستمر</span></div></div>
+  </div>
+  <div class="about-heading"><span class="section-kicker">THE JOURNEY</span><h3>رحلة تطوير مستمرة</h3><p>نور يكبر بالتفاصيل، ويتطور مع كل فكرة جديدة.</p></div>
+  <div class="about-timeline"><article><span>الفكرة</span><p>إنشاء مساحة إيمانية تجمع أهم ما يحتاجه المستخدم في مكان واحد.</p></article><article><span>البناء</span><p>تطوير القراءة والاستماع والأذكار والصلاة والأدوات اليومية.</p></article><article><span>التطوير</span><p>إضافة أدوات للتعلّم والمتابعة والتخصيص، مع الاهتمام بسهولة الاستخدام.</p></article></div>
+  <div class="about-contact panel"><div><span class="section-kicker">A NOTE FROM THE CREATOR</span><h3>صُنع بعناية، ليكون نافعًا</h3><p>شكرًا لكل من يزور نور أو يشارك في نشره. نسأل الله القبول والنفع.</p><span class="about-signature">Ahmed</span></div><div class="about-contact-actions"><a class="btn btn-gold" href="https://wa.me/201098943082" target="_blank" rel="noopener noreferrer">تواصل عبر واتساب ↗</a><button class="btn btn-outline" id="copyPhone" type="button">نسخ رقم التواصل</button><span class="about-phone" dir="ltr">01098943082</span></div></div>
+</section>
+<footer>
+  <a class="brand footer-brand" href="#"><span class="brand-mark">ن</span><span><b>نُور</b><small>رفيق يومك إلى الطمأنينة</small></span></a>
+  <p>يمكنك تثبيت نور على جهازك واستخدام الصفحات التي زرتها دون اتصال بعد تحميلها.</p>
+  <p>اللهم اجعل هذا العمل خالصًا لوجهك الكريم، وانفع به من قرأ وسمع وشارك.</p>
+  <a class="footer-about-link" href="#about" data-view-link="about">اكتشف حكاية نور ورؤيته ←</a>
+  <div class="footer-creator" aria-label="هوية وتواصل المشروع">
+    <span class="footer-creator-kicker">A PERSONAL PROJECT, MADE WITH CARE</span>
+    <span class="footer-signature">Ahmed</span>
+    <span class="footer-credit">فكرة صُنعت بالشغف، وتطورت لتكون نورًا وأثرًا طيبًا.</span>
+    <div class="footer-contact-actions"><a class="footer-phone" href="tel:01098943082" aria-label="اتصل على 01098943082"><span aria-hidden="true">✆</span> 01098943082</a><a class="footer-whatsapp" href="https://wa.me/201098943082" target="_blank" rel="noopener noreferrer" aria-label="تواصل عبر واتساب">WhatsApp ↗</a></div>
+  </div>
+  <small>© <span id="year"></span> نور — منصة إسلامية</small>
+</footer>
+<div id="toast" class="toast" role="status"></div>
+<script src="app.js"></script>
+</body></html>

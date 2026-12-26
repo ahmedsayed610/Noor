@@ -1,0 +1,18 @@
+{
+  "name": "NOOR | نور — رفيق يومك إلى الطمأنينة",
+  "short_name": "NOOR",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#082b24",
+  "theme_color": "#082b24",
+  "lang": "ar",
+  "dir": "rtl",
+  "icons": [
+    {
+      "src": "assets/logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ],
+  "description": "مساحة إيمانية للقرآن والذكر والصلاة والتعلّم"
+}
