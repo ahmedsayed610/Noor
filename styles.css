@@ -477,3 +477,22 @@ body.splash-open{height:100%;overscroll-behavior:none;}
   }
 }
 
+/* NOOR - Final mobile navigation cleanup */
+@media (max-width: 700px) {
+  .topbar .desktop-nav,
+  body.menu-open .topbar .desktop-nav {
+    display: none !important;
+  }
+
+  .topbar #menuBtn {
+    display: none !important;
+  }
+
+  .about-section {
+    padding-top: 8px !important;
+    margin-top: 0 !important;
+  }
+}
+
+
+
