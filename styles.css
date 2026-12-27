@@ -494,5 +494,28 @@ body.splash-open{height:100%;overscroll-behavior:none;}
   }
 }
 
+/* NOOR - Root fix for mobile navigation */
+@media screen and (max-width: 700px) {
+  header.topbar {
+    height: 66px !important;
+    min-height: 66px !important;
+    overflow: visible !important;
+  }
+
+  header.topbar nav.desktop-nav {
+    display: none !important;
+  }
+
+  header.topbar #menuBtn {
+    display: none !important;
+  }
+
+  section#about.about-section {
+    padding-top: 8px !important;
+    margin-top: 0 !important;
+  }
+}
+
+
 
 
