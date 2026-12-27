@@ -437,85 +437,12 @@ body.splash-open{height:100%;overscroll-behavior:none;}
 .splash-content{max-height:calc(100dvh - 72px);overflow-y:auto;overscroll-behavior:contain;}
 @media(max-height:620px){.splash-content{padding-top:12px;padding-bottom:12px}.splash-mark{width:54px;height:54px;font-size:31px}.splash-overline{margin-top:10px}.splash-rule{margin:10px 0}.splash-enter{margin-top:14px}}
 
-/* NOOR Mobile Navigation & About Spacing Fix */
+/* NOOR mobile navigation: one navigation system on small screens */
 @media (max-width: 700px) {
-  .desktop-nav {
-    display: none !important;
-    position: absolute;
-    top: 66px;
-    right: 12px;
-    left: 12px;
-    z-index: 60;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 6px;
-    padding: 14px;
-    white-space: normal;
-    background: var(--paper);
-    border: 1px solid var(--line);
-    border-radius: 16px;
-    box-shadow: var(--shadow);
-  }
-
-  body.menu-open .desktop-nav {
-    display: flex !important;
-  }
-
-  .desktop-nav a {
-    display: flex;
-    width: 100%;
-    padding: 10px 12px;
-  }
-
-  body.inside-view main {
-    padding-top: 0 !important;
-    margin-top: 0 !important;
-  }
-
-  body.inside-view .content-section {
-    padding-top: 12px !important;
-  }
-}
-
-/* NOOR - Final mobile navigation cleanup */
-@media (max-width: 700px) {
+  .topbar { height: 66px; min-height: 66px; }
   .topbar .desktop-nav,
-  body.menu-open .topbar .desktop-nav {
-    display: none !important;
-  }
-
-  .topbar #menuBtn {
-    display: none !important;
-  }
-
-  .about-section {
-    padding-top: 8px !important;
-    margin-top: 0 !important;
-  }
+  .topbar #menuBtn { display: none !important; }
+  .topbar { gap: 12px; }
+  .about-section { padding-top: 12px !important; margin-top: 0 !important; }
+  body.inside-view main { padding-top: 0 !important; margin-top: 0 !important; }
 }
-
-/* NOOR - Root fix for mobile navigation */
-@media screen and (max-width: 700px) {
-  header.topbar {
-    height: 66px !important;
-    min-height: 66px !important;
-    overflow: visible !important;
-  }
-
-  header.topbar nav.desktop-nav {
-    display: none !important;
-  }
-
-  header.topbar #menuBtn {
-    display: none !important;
-  }
-
-  section#about.about-section {
-    padding-top: 8px !important;
-    margin-top: 0 !important;
-  }
-}
-
-
-
-

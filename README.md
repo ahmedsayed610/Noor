@@ -85,3 +85,10 @@ Personal data is stored in this browser only; it is not synchronized between dev
 - إصلاح الانتقال بين صفحات الموقع، بما فيها رابط «اكتشف حكاية نور»؛ يتم إظهار القسم الجديد بشكل متزامن بدل الاعتماد على Native View Transitions التي قد تعرض إطارًا فارغًا في بعض المتصفحات.
 - تحديث موضع الصفحة إلى أعلى القسم بعد تثبيت التخطيط، مع إعادة رسم الصفحة لتفادي الحاجة إلى تمرير المستخدم يدويًا.
 - تحديث إصدار Service Worker لإجبار المتصفح على تحميل ملفات الإصلاح الجديدة.
+
+
+## Mobile navigation and About page maintenance
+- Consolidated the mobile navigation rules so the desktop section menu stays hidden on small screens while the bottom navigation and More panel remain available.
+- Moved the About section into the main content container to keep section layout and spacing consistent.
+- Added the expected `assets/logo.svg` file while preserving the root `logo.svg`, so the manifest, favicon, and service worker asset list resolve correctly.
+- Bumped service-worker cache versions to refresh deployed assets.
